@@ -15,7 +15,7 @@
 - ['error'](#EVT_onError)
 - ['ind'](#EVT_onInd)
 
-**[8. Appendix]**  
+**8. Appendix**  
 - [[8.1 Vendor Specific HCI Command Reference Tables]]  
 - [[8.2 G​ATT Specifications]]  
 - [[8.3 Error Message]]  
