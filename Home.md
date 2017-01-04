@@ -23,7 +23,7 @@ The following diagram shows the scenario when CC254X operates as a BNP. In this 
 <a name="Usage"></a>
 ## 4. Usage
 
-To begin with **cc-bnp**, you must firstly set up the serial port and initialize the BNP with a given role. To do this, simply call the [.init()](#init) method:
+To begin with **cc-bnp**, you must firstly set up the serial port and initialize the BNP with a given role. To do this, simply call the [.init()](#API_init) method:
 
 ```javascript
     var ccbnp = require('cc-bnp');
@@ -67,7 +67,7 @@ Connect to CC254X SoC upon a serial port as well as initialize the BNP with a gi
     - `'peripheral_observer'` - Multi-roles. The processor plays as a peripheral and an observer.  
 
 - callback(err, result)
-    - `'err'` (*Error*) - [Error Message](#errCodes)  
+    - `'err'` (*Error*) - [Error Message](https://github.com/bluetoother/cc-bnp/wiki/8.3-Error-Message)  
     - `'result'` (*Object*) - Device information. It has the following properties:
 
 ```sh
@@ -121,7 +121,7 @@ Close the opened serial port.
 **Arguments**
 
 - callback(err)
-    - `'err'` (*Error*) - [Error Message](#errCodes)  
+    - `'err'` (*Error*) - [Error Message](https://github.com/bluetoother/cc-bnp/wiki/8.3-Error-Message)  
 
 **Returns**  
 
@@ -142,9 +142,9 @@ ccbnp.close(function (err) {
 ### .regChar(regObj)
 Register a characteristic UUID and its value format.  
 
-If a characteristic UUID is defined by [GATT Specifications](#gattSpec) or [BIPSO Specifications](http://bluetoother.github.io/bipso/), **cc-bnp** will automatically parse it. If you have a private characteristic (defined by yourself, not by [SIG](https://developer.bluetooth.org/gatt/characteristics/Pages/CharacteristicsHome.aspx) or [BIPSO](http://bluetoother.github.io/bipso/)), please use this method to register your characteristic to **cc-bnp**. This will tell **cc-bnp** how to parse private characteristics from the received messages.  
+If a characteristic UUID is defined by [GATT Specifications](https://www.bluetooth.com/specifications/gatt) or [BIPSO Specifications](https://github.com/bluetoother/bipso/wiki/BIPSO-Specification), **cc-bnp** will automatically parse it. If you have a private characteristic (defined by yourself, not by [SIG](https://developer.bluetooth.org/gatt/characteristics/Pages/CharacteristicsHome.aspx) or [BIPSO](https://github.com/bluetoother/bipso/wiki/BIPSO-Specification)), please use this method to register your characteristic to **cc-bnp**. This will tell **cc-bnp** how to parse private characteristics from the received messages.  
 
-**[WARNING]**: This method can overwrite a public UUID definition ([GATT Specifications](#gattSpec)). It is better to choose a private UUID different from public-defined ones.  
+**[WARNING]**: This method can overwrite a public UUID definition ([GATT Specifications](https://www.bluetooth.com/specifications/gatt)). It is better to choose a private UUID different from public-defined ones.  
 
 **Arguments**
 
@@ -254,18 +254,18 @@ TI's BLE Vendor-Specific HCI Commands are organized in subgroups: **hci**, **l2c
 
 | Command SubGroup (CSG) |  Namespace  | Number of Commands |
 |:----------------------:|:-----------:|:------------------:|
-|           hci          |  [ccbnp.hci](#tblHci)  |         32         |
-|          l2cap         | [ccbnp.l2cap](#tblL2cap) |          1         |
-|           att          |  [ccbnp.att](#tblAtt)  |         26         |
-|          gatt          |  [ccbnp.gatt](#tblGatt) |         25         |
-|           gap          |  [ccbnp.gap](#tblGap)  |         24         |
-|          util          | [ccbnp.util](#tblUtil) |          3         |
+|           hci          |  [ccbnp.hci](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblHci)  |         32         |
+|          l2cap         | [ccbnp.l2cap](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblL2cap) |          1         |
+|           att          |  [ccbnp.att](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblAtt)  |         26         |
+|          gatt          |  [ccbnp.gatt](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblGatt) |         25         |
+|           gap          |  [ccbnp.gap](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblGap)  |         24         |
+|          util          | [ccbnp.util](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables#tblUtil) |          3         |
 
 To call the Command API:
 
     ccbnp[subGroup][cmdName](..., callback);  
 
-, where **cmdName** is the Command API function name which can be found from this [reference table](#cmdTables).  
+, where **cmdName** is the Command API function name which can be found from this [reference table](https://github.com/bluetoother/cc-bnp/wiki/8.1-Vendor-Specific-HCI-Command-Reference-Tables).  
 
 For example:
 
@@ -315,7 +315,7 @@ ccbnp.gatt.writeCharValue(0, 37, valObj, '0x2a18', function (err, result) {
         console.log(result);
 });
 ```
-The 'uuid' of a public characteristic value can be found in [GATT Specifications](#gattSpec) and Bipso characteristic value can be found in [BIPSO Specifications](http://bluetoother.github.io/bipso/). If you are using a private characteristic, please use [.regChar()](#regChar) to register your uuid first.  
+The 'uuid' of a public characteristic value can be found in [GATT Specifications](#https://www.bluetooth.com/specifications/gatt) and Bipso characteristic value can be found in [BIPSO Specifications](https://github.com/bluetoother/bipso/wiki/BIPSO-Specification). If you are using a private characteristic, please use [.regChar()](#API_regChar) to register your uuid first.  
 
 <br />
 <a name="Events"></a>
