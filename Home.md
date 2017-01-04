@@ -357,7 +357,7 @@ ccbnp.on('error', function (err) {
 });
 ```
 
-<a name="Event_onInd"></a>
+<a name="EVT_onInd"></a>
 <br />
 ********************************************
 ### .on('ind', function(msg) { ... })
