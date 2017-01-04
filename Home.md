@@ -41,7 +41,7 @@ To begin with **cc-bnp**, you must firstly set up the serial port and initialize
 Here are some [examples](https://github.com/hedywings/cc-bnp/blob/master/examples/ble_connect.js).
 
 <br />
-<a name="basicAPIs"></a>
+<a name="BasicAPIs"></a>
 ## 5. Basic APIs
 
 The basic APIs are about how to initialize the BNP with a given role and how to close connection from the processor. **cc-bnp** also allows you to define your own characteristics with registration methods. After the BNP accomplishes its initializing procedure, a `'ready'` event will be fired by **cc-bnp**. When there comes a BLE indication message, **cc-bnp** will fire an `'ind'` event along with the message content.
@@ -247,7 +247,7 @@ ccbnp.regTimeoutConfig(1, timeoutConfig2);     // for connection handle 1
 ```
 
 <br />
-<a name="vendorHci"></a>
+<a name="VendorHci"></a>
 ## 6. TI's BLE Vendor-Specific HCI Command APIs  
 
 TI's BLE Vendor-Specific HCI Commands are organized in subgroups: **hci**, **l2cap**, **att**, **gatt**, **gap**, and **util**. The description of each command is documented in [TI\_BLE\_Vendor\_Specific\_HCI_Guide.pdf](https://github.com/bluetoother/documents/blob/master/cc-bnp/TI_BLE_Vendor_Specific_HCI_Guide.pdf).  
