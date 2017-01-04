@@ -73,7 +73,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblHci"></a>
 <br />
 *************************************************
-### 8.1.1 ccbnp.hci APIs
+### ccbnp.hci APIs
 
 * Result object: `{ status, cmdOpcode, [other keys] }`
 * **hci** commands mainly interact with the local ble network processor(BNP). There is no event from remote devices and hence there will be no `collector` property in the result object.  
@@ -117,7 +117,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblL2cap"></a>
 <br />
 *************************************************
-#### 8.1.2 ccbnp.l2cap APIs
+### ccbnp.l2cap APIs
 
 * Result object: `{ status, opcode, dataLen, payload, collector }`  
 * **Generated Event(s)** will be collected as key-value pairs within the `collector` object.  
@@ -129,7 +129,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblAtt"></a>
 <br />
 *************************************************
-#### 8.1.3 ccbnp.att APIs
+### ccbnp.att APIs
 
 * Result object: `{ status, opcode, dataLen, payload, collector }` 
 * **Generated Event(s)** will be collected as key-value pairs within the `collector` object.  
@@ -169,7 +169,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblGatt"></a>
 <br />
 *************************************************
-#### 8.1.4 ccbnp.gatt APIs
+### ccbnp.gatt APIs
 
 * Result object: `{ status, opcode, dataLen, payload, collector }`   
 * **Generated Event(s)** will be collected as key-value pairs within the `collector` object. 
@@ -208,7 +208,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblGap"></a>
 <br />
 *************************************************
-#### 8.1.5 ccbnp.gap APIs
+### ccbnp.gap APIs
 
 * Result object: `{ status, opcode, dataLen, payload, collector }` 
 * **Generated Event(s)** will be collected as key-value pairs within the `collector` object.  
@@ -243,7 +243,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblUtil"></a>
 <br />
 *************************************************
-#### 8.1.6 ccbnp.util APIs
+### ccbnp.util APIs
 
 * Result object: `{ status, opcode, dataLen, payload, collector }`  
 * **Generated Event(s)** will be collected as key-value pairs within the `collector` object.  
@@ -257,7 +257,7 @@ Let's take `ccbnp.gap.deviceDiscReq()` as an example. Here, I only take out some
 <a name="tblEvt"></a>
 <br />
 *************************************************
-#### 8.1.7 Vendor-Specific HCI Events (Generated Event Types)
+### Vendor-Specific HCI Events (Generated Event Types)
 
 | Subgroup |       BLE Vendor-Evt       |      Generated Event Type        |                                                                                                             Data Object                                                                                                       |
 |-----------|--------------------------|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
